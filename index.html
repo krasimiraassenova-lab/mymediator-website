@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyMediator.com - Професионална медиация в България</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #1a4d2e;
+            --color-secondary: #c7a25a;
+            --color-accent: #8b6f47;
+            --color-light: #f8f6f3;
+            --color-dark: #2c3e2f;
+            --color-text: #3a3a3a;
+            --color-text-light: #6b6b6b;
+            --font-serif: 'Crimson Pro', serif;
+            --font-sans: 'Work Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--color-text);
+            background: var(--color-light);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Header with elegant animation */
+        header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-dark) 100%);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-secondary);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+            animation: fadeIn 0.8s ease-out 0.2s both;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-secondary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-secondary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(26, 77, 46, 0.95) 0%, rgba(44, 62, 47, 0.95) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f8f6f3" width="1200" height="600"/><g fill="%23c7a25a" opacity="0.05"><circle cx="200" cy="150" r="80"/><circle cx="800" cy="400" r="120"/><circle cx="1000" cy="200" r="100"/></g></svg>');
+            background-size: cover;
+            background-position: center;
+            padding: 8rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(199, 162, 90, 0.1) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: 4rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            letter-spacing: -0.03em;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 0.01em;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--color-secondary);
+            color: var(--color-dark);
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(199, 162, 90, 0.3);
+            letter-spacing: 0.02em;
+        }
+
+        .cta-button:hover {
+            background: var(--color-accent);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(199, 162, 90, 0.4);
+        }
+
+        /* Content Sections */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section {
+            margin-bottom: 6rem;
+            animation: fadeInUp 0.8s ease-out both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 30%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .section-header .subtitle {
+            font-size: 1.2rem;
+            color: var(--color-text-light);
+            font-weight: 300;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-secondary), var(--color-accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: var(--color-text);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Law Section with Accordion */
+        .law-accordion {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .law-item {
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .law-item:last-child {
+            border-bottom: none;
+        }
+
+        .law-header {
+            padding: 1.8rem 2.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--color-primary);
+        }
+
+        .law-header:hover {
+            background: var(--color-light);
+        }
+
+        .law-icon {
+            transition: transform 0.3s ease;
+            font-size: 1.5rem;
+            color: var(--color-secondary);
+        }
+
+        .law-item.active .law-icon {
+            transform: rotate(180deg);
+        }
+
+        .law-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            background: var(--color-light);
+        }
+
+        .law-item.active .law-content {
+            max-height: 2000px;
+            padding: 2rem 2.5rem;
+        }
+
+        .law-content p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            color: var(--color-text);
+        }
+
+        .law-content ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .law-content li {
+            margin-bottom: 0.5rem;
+            color: var(--color-text);
+            line-height: 1.8;
+        }
+
+        .law-link {
+            display: inline-block;
+            margin-top: 1rem;
+            color: var(--color-accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .law-link:hover {
+            color: var(--color-secondary);
+        }
+
+        /* Process Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--color-secondary), var(--color-accent));
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .timeline-marker {
+            width: 50px;
+            height: 50px;
+            background: var(--color-secondary);
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(199, 162, 90, 0.4);
+        }
+
+        .timeline-content h3 {
+            font-family: var(--font-serif);
+            color: var(--color-primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.5rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-dark) 100%);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(199, 162, 90, 0.1) 0%, transparent 70%);
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        .contact-content {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-content h2 {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .contact-item span {
+            font-size: 1.8rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-dark);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                flex-direction: row !important;
+            }
+
+            .timeline-content {
+                width: calc(100% - 80px);
+                margin-left: 80px;
+            }
+
+            .timeline-marker {
+                left: 30px;
+                transform: none;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            animation: slideInLeft 0.8s ease-out forwards;
+        }
+
+        @keyframes slideInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Updated Section with proper spacing */
+        .updated-badge {
+            display: inline-block;
+            background: var(--color-secondary);
+            color: var(--color-dark);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.05em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo">MyMediator</a>
+            <ul class="nav-links">
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#legislation">Законодателство</a></li>
+                <li><a href="#process">Процес</a></li>
+                <li><a href="#contact">Контакти</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Професионална медиация за разрешаване на спорове</h1>
+            <p>Бързо, ефективно и законно разрешаване на конфликти според българското законодателство</p>
+            <a href="#contact" class="cta-button">Свържете се с нас</a>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Services Section -->
+        <section id="services" class="section">
+            <div class="section-header">
+                <h2>Нашите услуги</h2>
+                <p class="subtitle">Професионална медиация по всички видове спорове</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <span class="card-icon">👥</span>
+                    <h3>Семейна медиация</h3>
+                    <p>Уреждане на отношения при развод, родителски права, издръжка и имуществени спорове между съпрузи и наследници.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">💼</span>
+                    <h3>Търговска медиация</h3>
+                    <p>Разрешаване на търговски спорове, договорни конфликти между съдружници, проблеми с доставчици и клиенти.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">⚖️</span>
+                    <h3>Граждански спорове</h3>
+                    <p>Медиация при съсобственост, делба, спорове при строителство, договори за продажба, наем и други граждански правоотношения.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🏢</span>
+                    <h3>Трудови спорове</h3>
+                    <p>Разрешаване на конфликти между работодатели и работници, медиация на работното място.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🛡️</span>
+                    <h3>Потребителски спорове</h3>
+                    <p>Медиация при неизпълнение, некачествени стоки и услуги, застрахователни обезщетения.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">📋</span>
+                    <h3>Административни спорове</h3>
+                    <p>Постигане на споразумения в административното производство според българското законодателство.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Legislation Section -->
+        <section id="legislation" class="section">
+            <div class="section-header">
+                <span class="updated-badge">АКТУАЛИЗИРАНО 2025</span>
+                <h2>Законодателство и правна рамка</h2>
+                <p class="subtitle">Цялата нормативна уредба на медиацията в България</p>
+            </div>
+            <div class="law-accordion">
+                <div class="law-item">
+                    <div class="law-header" onclick="toggleLaw(this)">
+                        <span>Закон за медиацията</span>
+                        <span class="law-icon">▼</span>
+                    </div>
+                    <div class="law-content">
+                        <p><strong>Основен закон:</strong> ДВ бр. 110 от 17.12.2004 г., последна редакция: ДВ бр. 55 от 08.07.2025 г.</p>
+                        <p>Законът урежда медиацията като алтернативен способ за разрешаване на правни и неправни спорове. Медиацията е доброволна и поверителна процедура, при която медиаторът подпомага спорещите страни да постигнат споразумение.</p>
+                        <p><strong>Ключови разпоредби:</strong></p>
+                        <ul>
+                            <li><strong>Чл. 1:</strong> Урежда медиацията като алтернативен способ за разрешаване на спорове</li>
+                            <li><strong>Чл. 2:</strong> Медиацията е доброволна и поверителна процедура</li>
+                            <li><strong>Чл. 3:</strong> Предмет на медиация могат да бъдат граждански, търговски, трудови, семейни и административни спорове</li>
+                            <li><strong>Чл. 8:</strong> Изисквания към медиаторите - висше образование, обучение, вписване в Единен регистър</li>
+                            <li><strong>Чл. 18:</strong> Споразумението има силата на съдебна спогодба и подлежи на одобрение от районния съд</li>
+                        </ul>
+                        <a href="https://www.justice.government.bg/home/normdoc/2135496713" target="_blank" class="law-link">→ Прочетете пълния текст</a>
+                    </div>
+                </div>
+
+                <div class="law-item">
+                    <div class="law-header" onclick="toggleLaw(this)">
+                        <span>Гражданскопроцесуален кодекс (промени 2025)</span>
+                        <span class="law-icon">▼</span>
+                    </div>
+                    <div class="law-content">
+                        <p><strong>Важни изменения в сила от юли 2025 г.</strong></p>
+                        <p><strong>Чл. 140а - Задължителна информационна среща:</strong></p>
+                        <p>Съдът задължава страните да участват лично в информационна среща за медиация при искове за:</p>
+                        <ul>
+                            <li>Управление на съсобствена вещ или разпределяне на ползването ѝ</li>
+                            <li>Парични вземания по Закона за собствеността</li>
+                            <li>Делба - във фазата на извършване на делбата</li>
+                            <li>Развод, родителски права, издръжка</li>
+                            <li>Трудови спорове</li>
+                            <li>Търговски спорове до 25 000 лева</li>
+                            <li>Обезщетение за вреди до 25 000 лева</li>
+                            <li>Договорни спорове до 25 000 лева</li>
+                        </ul>
+                        <p><strong>Чл. 140б - Върнати разноски:</strong> При постигнато споразумение в медиация се връщат 75% от внесената държавна такса.</p>
+                        <p><strong>Санкции:</strong> Неоснователен отказ за участие в информационната среща - глоба от 50 до 300 лева.</p>
+                        <a href="https://news.lex.bg/%D0%BF%D1%80%D0%BE%D0%BC%D0%B5%D0%BD%D0%B8%D1%82%D0%B5-%D0%B7%D0%B0-%D0%BC%D0%B5%D0%B4%D0%B8%D0%B0%D1%86%D0%B8%D1%8F%D1%82%D0%B0-%D0%B7%D0%B0%D0%B4%D1%8A%D0%BB%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B7/" target="_blank" class="law-link">→ Повече информация</a>
+                    </div>
+                </div>
+
+                <div class="law-item">
+                    <div class="law-header" onclick="toggleLaw(this)">
+                        <span>Наредба № 12 от 28.07.2025 г. на ВСС</span>
+                        <span class="law-icon">▼</span>
+                    </div>
+                    <div class="law-content">
+                        <p><strong>Наредба за медиаторите и процедурите в съдебните центрове по медиация</strong></p>
+                        <p>Приета от Висшия съдебен съвет, в сила от 30.07.2025 г. (ДВ бр. 62)</p>
+                        <p><strong>Основни разпоредби:</strong></p>
+                        <ul>
+                            <li>Изисквания за подбор на медиатори към съдебните центрове</li>
+                            <li>Статут и дейност на медиаторите</li>
+                            <li>Процедури за провеждане на медиация в съдебни центрове</li>
+                            <li>Етични стандарти и професионални изисквания</li>
+                            <li>Редът за провеждане на писмени тестове и оценяване</li>
+                            <li>Необходими документи за кандидатстване</li>
+                        </ul>
+                        <a href="https://www.ciela.net/svobodna-zona-normativi/view/2137252615/" target="_blank" class="law-link">→ Прочетете пълния текст</a>
+                    </div>
+                </div>
+
+                <div class="law-item">
+                    <div class="law-header" onclick="toggleLaw(this)">
+                        <span>Директива 2008/52/ЕО на ЕС</span>
+                        <span class="law-icon">▼</span>
+                    </div>
+                    <div class="law-content">
+                        <p><strong>Директива относно някои аспекти на медиацията по гражданскоправни и търговскоправни въпроси</strong></p>
+                        <p>Приета от Европейския парламент и Съвета на 21 май 2008 г.</p>
+                        <p>Директивата цели да улесни достъпа до алтернативно разрешаване на спорове и да насърчи споразумяването между страните, като се гарантира балансът между медиацията и съдебното производство.</p>
+                        <p>България е въвела изискванията на тази директива в своето национално законодателство чрез Закона за медиацията.</p>
+                    </div>
+                </div>
+
+                <div class="law-item">
+                    <div class="law-header" onclick="toggleLaw(this)">
+                        <span>Единен регистър на медиаторите</span>
+                        <span class="law-icon">▼</span>
+                    </div>
+                    <div class="law-content">
+                        <p><strong>Регистър към Министерството на правосъдието</strong></p>
+                        <p>Всички медиатори в България, които са преминали обучение отговарящо на законовите изисквания, се вписват в Единния регистър на медиаторите.</p>
+                        <p><strong>Изисквания за вписване:</strong></p>
+                        <ul>
+                            <li>Завършено висше образование (минимум бакалавър)</li>
+                            <li>Преминато сертифициращо обучение по медиация</li>
+                            <li>Необходими документи и заявление</li>
+                            <li>Съответствие с етичните стандарти</li>
+                        </ul>
+                        <p>Медиаторите упражняват свободна професия и са независими в своята дейност.</p>
+                        <a href="https://www.justice.government.bg/" target="_blank" class="law-link">→ Към сайта на МП</a>
+                    </div>
+                </div>
+
+                <div class="law-item">
+                    <div class="law-header" onclick="toggleLaw(this)">
+                        <span>Етични стандарти и правила</span>
+                        <span class="law-icon">▼</span>
+                    </div>
+                    <div class="law-content">
+                        <p><strong>Етични правила за поведение на медиаторите</strong></p>
+                        <p>Медиаторът е длъжен да:</p>
+                        <ul>
+                            <li><strong>Спазва безпристрастност:</strong> Не фаворизира нито една от страните</li>
+                            <li><strong>Гарантира неутралност:</strong> Не налага собствени решения</li>
+                            <li><strong>Пази поверителност:</strong> Информация от медиацията не може да се използва в съдебно производство</li>
+                            <li><strong>Осъществява дейност добросъвестно:</strong> При спазване на закона и добрите нрави</li>
+                            <li><strong>Не дава правни съвети:</strong> Не изпълнява функции на адвокат или консултант</li>
+                            <li><strong>Поддържа професионални компетенции:</strong> Чрез непрекъснато обучение</li>
+                        </ul>
+                        <p>При нарушение на етичните правила медиаторът подлежи на дисциплинарна отговорност.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Section -->
+        <section id="process" class="section">
+            <div class="section-header">
+                <h2>Процес на медиацията</h2>
+                <p class="subtitle">Стъпки към успешното разрешаване на вашия спор</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker">1</div>
+                    <div class="timeline-content">
+                        <h3>Първоначален контакт</h3>
+                        <p>Свържете се с нас и опишете спора. Ние ще направим безплатна оценка и ще обясним как медиацията може да ви помогне.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">2</div>
+                    <div class="timeline-content">
+                        <h3>Сключване на договор</h3>
+                        <p>При съгласие, страните подписват договор за медиация. Уговаряме дата, час и условия за провеждане на процедурата.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">3</div>
+                    <div class="timeline-content">
+                        <h3>Информационна среща</h3>
+                        <p>Медиаторът обяснява правилата, процедурата и отговаря на въпроси. Страните могат да участват с адвокати.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">4</div>
+                    <div class="timeline-content">
+                        <h3>Медиационни срещи</h3>
+                        <p>Провеждат се 2-3 срещи, на които страните обсъждат интересите си и търсят решение. Медиаторът улеснява комуникацията.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">5</div>
+                    <div class="timeline-content">
+                        <h3>Постигане на споразумение</h3>
+                        <p>При успешно договаряне се изготвя писмено споразумение, което се подписва от страните.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">6</div>
+                    <div class="timeline-content">
+                        <h3>Одобрение от съда</h3>
+                        <p>Споразумението се представя в районен съд за одобрение. След одобрение то има силата на съдебна спогодба.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2>Защо да изберете медиацията?</h2>
+                <p class="subtitle">Предимствата пред съдебното производство</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <span class="card-icon">⚡</span>
+                    <h3>Бързина</h3>
+                    <p>Споровете се решават за 2-3 срещи, обикновено в рамките на 1-2 месеца, вместо години съдебен процес.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">💰</span>
+                    <h3>Икономичност</h3>
+                    <p>Таксите за медиация са многократно по-ниски от разходите за адвокати, експертизи и съдебни такси. При спогодба се връщат 75% от таксата.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🔒</span>
+                    <h3>Поверителност</h3>
+                    <p>Процедурата е напълно поверителна. Споделената информация не може да се използва в съд.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🤝</span>
+                    <h3>Контрол</h3>
+                    <p>Вие сами решавате условията на споразумението, а не съдът. Споразумението се изпълнява доброволно и бързо.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🎯</span>
+                    <h3>Ефективност</h3>
+                    <p>Над 70% от медиациите завършват успешно със споразумение, което устройва и двете страни.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">❤️</span>
+                    <h3>Запазване на отношенията</h3>
+                    <p>Медиацията помага да се запазят добрите отношения, особено важно при семейни и търговски спорове.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="contact-content">
+            <h2>Готови ли сте да разрешите вашия спор?</h2>
+            <p>Свържете се с нас за безплатна консултация и оценка на вашия случай</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📧</span>
+                    <a href="mailto:info@mymediator.com" style="color: white; text-decoration: none;">info@mymediator.com</a>
+                </div>
+                <div class="contact-item">
+                    <span>📱</span>
+                    <span>+359 XXX XXX XXX</span>
+                </div>
+                <div class="contact-item">
+                    <span>📍</span>
+                    <span>София, България</span>
+                </div>
+            </div>
+            <a href="mailto:info@mymediator.com" class="cta-button" style="margin-top: 2rem;">Заявете консултация</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 MyMediator.com - Професионална медиация в България</p>
+        <p>Вписан медиатор в Единния регистър на Министерството на правосъдието</p>
+        <div class="footer-links">
+            <a href="#services">Услуги</a>
+            <a href="#legislation">Законодателство</a>
+            <a href="#process">Процес</a>
+            <a href="https://www.justice.government.bg/" target="_blank">Министерство на правосъдието</a>
+            <a href="https://bambg.bg/" target="_blank">БАМ</a>
+        </div>
+    </footer>
+
+    <script>
+        // Accordion functionality
+        function toggleLaw(element) {
+            const item = element.parentElement;
+            const wasActive = item.classList.contains('active');
+            
+            // Close all items
+            document.querySelectorAll('.law-item').forEach(i => i.classList.remove('active'));
+            
+            // Open clicked item if it wasn't active
+            if (!wasActive) {
+                item.classList.add('active');
+            }
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation delays to cards
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>
