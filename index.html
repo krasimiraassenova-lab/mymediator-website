@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Професионална медиация в България - бързо и ефективно разрешаване на спорове">
+    <title>MyMediator.com - Професионална медиация в България</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #1a4d2e;
+            --color-secondary: #c7a25a;
+            --color-accent: #8b6f47;
+            --color-light: #f8f6f3;
+            --color-dark: #2c3e2f;
+            --color-text: #3a3a3a;
+            --color-text-light: #6b6b6b;
+            --font-serif: 'Crimson Pro', serif;
+            --font-sans: 'Work Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--color-text);
+            background: var(--color-light);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-dark) 100%);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-secondary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-secondary);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(26, 77, 46, 0.92) 0%, rgba(44, 62, 47, 0.92) 100%),
+                        url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 6rem 1.5rem;
+            text-align: center;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--color-secondary);
+            color: var(--color-dark);
+            padding: 1rem 2.5rem;
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background: var(--color-accent);
+            transform: translateY(-3px);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+        }
+
+        .section {
+            margin-bottom: 5rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .section-header .subtitle {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--color-text-light);
+        }
+
+        .mission-content, .about-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 3rem;
+        }
+
+        .mission-content h3 {
+            font-family: var(--font-serif);
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            color: var(--color-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .mission-content p, .about-text p {
+            font-size: clamp(1rem, 2vw, 1.1rem);
+            line-height: 1.9;
+            margin-bottom: 1rem;
+        }
+
+        .values-grid, .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .value-item {
+            background: var(--color-light);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--color-secondary);
+        }
+
+        .value-item h4 {
+            font-family: var(--font-serif);
+            font-size: clamp(1.2rem, 2.5vw, 1.4rem);
+            color: var(--color-primary);
+            margin-bottom: 0.8rem;
+        }
+
+        .about-placeholder {
+            background: var(--color-light);
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--color-accent);
+            font-style: italic;
+            color: var(--color-text-light);
+            margin-top: 1.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-number {
+            font-family: var(--font-serif);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--color-secondary);
+            font-weight: 700;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            font-family: var(--font-serif);
+            font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+
+        .faq-accordion, .law-accordion {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .faq-item, .law-item {
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .faq-header, .law-header {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .faq-header:hover, .law-header:hover {
+            background: var(--color-light);
+        }
+
+        .faq-icon, .law-icon {
+            transition: transform 0.3s ease;
+            color: var(--color-secondary);
+        }
+
+        .faq-item.active .faq-icon, .law-item.active .law-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-content, .law-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: var(--color-light);
+        }
+
+        .faq-item.active .faq-content {
+            max-height: 1000px;
+            padding: 1.5rem;
+        }
+
+        .law-item.active .law-content {
+            max-height: 3000px;
+            padding: 1.5rem;
+        }
+
+        .faq-content p, .law-content p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .faq-content ul, .law-content ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .law-link {
+            display: inline-block;
+            margin-top: 1rem;
+            color: var(--color-accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--color-secondary), var(--color-accent));
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 3rem;
+            padding-left: 80px;
+            position: relative;
+        }
+
+        .timeline-content {
+            width: 100%;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .timeline-marker {
+            width: 50px;
+            height: 50px;
+            background: var(--color-secondary);
+            border-radius: 50%;
+            position: absolute;
+            left: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .timeline-content h3 {
+            font-family: var(--font-serif);
+            color: var(--color-primary);
+            margin-bottom: 0.8rem;
+            font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, rgba(26, 77, 46, 0.95) 0%, rgba(44, 62, 47, 0.95) 100%),
+                        url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 1.5rem;
+            text-align: center;
+        }
+
+        .contact-content h2 {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            font-size: clamp(1rem, 2vw, 1.2rem);
+        }
+
+        footer {
+            background: var(--color-dark);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 3rem 1.5rem 2rem;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-secondary);
+        }
+
+        .updated-badge {
+            display: inline-block;
+            background: var(--color-secondary);
+            color: var(--color-dark);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 968px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--color-primary);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                transition: left 0.3s ease;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .cards-grid, .values-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 3rem 1rem;
+            }
+
+            .mission-content, .about-content {
+                padding: 1.5rem;
+            }
+
+            .timeline-item {
+                padding-left: 70px;
+            }
+
+            .timeline-marker {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo">MyMediator</a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about" onclick="closeMenu()">За нас</a></li>
+                <li><a href="#mission" onclick="closeMenu()">Мисия</a></li>
+                <li><a href="#services" onclick="closeMenu()">Услуги</a></li>
+                <li><a href="#legislation" onclick="closeMenu()">Законодателство</a></li>
+                <li><a href="#faq" onclick="closeMenu()">Въпроси</a></li>
+                <li><a href="#contact" onclick="closeMenu()">Контакти</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div>
+            <h1>Професионална медиация за разрешаване на спорове</h1>
+            <p>Бързо, ефективно и законно разрешаване на конфликти според българското законодателство</p>
+            <a href="#contact" class="cta-button">Свържете се с нас</a>
+        </div>
+    </section>
+
+    <div class="container">
+        <section id="about" class="section">
+            <div class="section-header">
+                <h2>За нас</h2>
+                <p class="subtitle">Професионализъм, опит и отдаденост на медиацията</p>
+            </div>
+            <div class="about-content">
+                <h3>Красимира Асенова</h3>
+                <div class="about-placeholder">
+                    <p>📝 Тук ще добавите информация за:</p>
+                    <p>• Професионален опит и квалификации</p>
+                    <p>• Образование и специализации</p>
+                    <p>• Области на експертиза</p>
+                    <p>• Постижения и успешни казуси</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">75%</div>
+                    <div class="stat-label">Процент на успех</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1-2</div>
+                    <div class="stat-label">Месеца средна продължителност</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Поверителност</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">75%</div>
+                    <div class="stat-label">Възстановена държавна такса</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="mission" class="section">
+            <div class="section-header">
+                <h2>Нашата мисия и ценности</h2>
+                <p class="subtitle">Принципите, които ръководят нашата работа</p>
+            </div>
+            
+            <div class="mission-content">
+                <h3>Нашата мисия</h3>
+                <p>Ние съдействаме на хората да трансформират конфликтите в възможности за взаимно разбирателство, социална промяна и личностен растеж. Чрез професионална медиация създаваме пространство, в което страните могат да водят конструктивен диалог, да идентифицират своите истински интереси и да постигнат трайни, справедливи решения.</p>
+                <p>Вярваме, че всеки конфликт крие в себе си потенциал за положителна промяна. Нашата мисия е да улесним този процес, като предоставим структурирана, безпристрастна среда, в която страните запазват контрола над решенията си и излизат от процеса не само с разрешен спор, но и с по-добро разбиране за себе си и другите.</p>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-item">
+                    <h4>Самоопределение</h4>
+                    <p>Медиацията е доброволен процес, при който страните запазват пълния контрол над решенията. Медиаторът не взема решения вместо тях, а улеснява комуникацията и помага на страните сами да намерят най-доброто решение за тяхната уникална ситуация.</p>
+                </div>
+                
+                <div class="value-item">
+                    <h4>Неутралност и безпристрастност</h4>
+                    <p>Медиаторът не заема страна и не фаворизира никоя от страните. Стремим се към мултипартийност - да работим в най-добрия интерес на всеки човек на масата. Запазваме неутралност дори когато имаме лични мнения за спора.</p>
+                </div>
+                
+                <div class="value-item">
+                    <h4>Поверителност</h4>
+                    <p>За да могат страните свободно да обсъждат своите проблеми и интереси, медиацията е напълно поверителен процес. Информацията, споделена в медиацията, не може да се използва в съдебно производство или да се разкрива на трети лица.</p>
+                </div>
+                
+                <div class="value-item">
+                    <h4>Справедливост на процеса</h4>
+                    <p>Осигуряваме, че всяка страна се чувства уважавана, чута и включена в процеса. Справедливостта в медиацията означава, че всеки има възможност да изразява своята гледна точка и да участва равнопоставено в търсенето на решение.</p>
+                </div>
+                
+                <div class="value-item">
+                    <h4>Сътрудничество</h4>
+                    <p>Насърчаваме страните да работят заедно, а не едни срещу други. Когато страните си сътрудничат, те по-добре разбират, че споделят властта да постигнат споразумение, което отговаря на техните уникални нужди и е устойчиво във времето.</p>
+                </div>
+                
+                <div class="value-item">
+                    <h4>Професионално качество</h4>
+                    <p>Поддържаме най-високи стандарти на професионализъм чрез непрекъснато обучение, спазване на етичния кодекс и постоянно усъвършенстване на уменията. Подготвяме се грижливо за всяка сесия и запазваме емоционалната дисциплина, необходима за качествена медиация.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="section">
+            <div class="section-header">
+                <h2>Нашите услуги</h2>
+                <p class="subtitle">Професионална медиация по всички видове спорове</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&q=80" alt="Семейна медиация" class="card-image">
+                    <h3>Семейна медиация</h3>
+                    <p>Уреждане на отношения при развод, родителски права, издръжка и имуществени спорове между съпрузи и наследници.</p>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80" alt="Търговска медиация" class="card-image">
+                    <h3>Търговска медиация</h3>
+                    <p>Разрешаване на търговски спорове, договорни конфликти между съдружници, проблеми с доставчици и клиенти.</p>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&q=80" alt="Граждански спорове" class="card-image">
+                    <h3>Граждански спорове</h3>
+                    <p>Медиация при съсобственост, делба, спорове при строителство, договори за продажба, наем и други граждански правоотношения.</p>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800&q=80" alt="Трудови спорове" class="card-image">
+                    <h3>Трудови спорове</h3>
+                    <p>Разрешаване на конфликти между работодатели и работници, медиация на работното място.</p>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80" alt="Потребителски спорове" class="card-image">
+                    <h3>Потребителски спорове</h3>
+                    <p>Медиация при неизпълнение, некачествени стоки и услуги, застрахователни обезщетения.</p>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&q=80" alt="Административни спорове" class="card-image">
+                    <h3>Административни спорове</h3>
+                    <p>Постигане на споразумения в административното производство според българското законодателство.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="process" class="section">
+            <div class="section-header">
+                <h2>Процес на медиацията</h2>
+                <p class="subtitle">Стъпки към успешното разрешаване на вашия спор</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker">1</div>
+                    <div class="timeline-content">
+                        <h3>Първоначален контакт</h3>
+                        <p>Свържете се с нас и опишете спора. Ние ще направим безплатна оценка и ще обясним как медиацията може да ви помогне.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">2</div>
+                    <div class="timeline-content">
+                        <h3>Сключване на договор</h3>
+                        <p>При съгласие, страните подписват договор за медиация. Уговаряме дата, час и условия за провеждане на процедурата.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">3</div>
+                    <div class="timeline-content">
+                        <h3>Информационна среща</h3>
+                        <p>Медиаторът обяснява правилата, процедурата и отговаря на въпроси. Страните могат да участват с адвокати.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">4</div>
+                    <div class="timeline-content">
+                        <h3>Медиационни срещи</h3>
+                        <p>Провеждат се 2-3 срещи, на които страните обсъждат интересите си и търсят решение. Медиаторът улеснява комуникацията.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">5</div>
+                    <div class="timeline-content">
+                        <h3>Постигане на споразумение</h3>
+                        <p>При успешно договаряне се изготвя писмено споразумение, което се подписва от страните.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">6</div>
+                    <div class="timeline-content">
+                        <h3>Одобрение от съда</h3>
+                        <p>Споразумението се представя в районен съд за одобрение. След одобрение то има силата на съдебна спогодба.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <h2>Защо да изберете медиацията?</h2>
+                <p class="subtitle">Предимствата пред съдебното производство</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1495364141860-b0d03eccd065?w=800&q=80" alt="Бързина" class="card-image">
+                    <h3>Бързина</h3>
+                    <p>Споровете се решават за 2-3 срещи, обикновено в рамките на 1-2 месеца, вместо години съдебен процес.</p>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=800&q=80" alt="Икономичност" class="card-image">
+                    <h3>Икономичност</h3>
+                    <p>Таксите за медиация са многократно по-ниски от разходите за адвокати, експертизи и съдебни такси. При спогодба се връщат 75% от таксата.</p>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80" alt="Поверителност" class="card-image">
+                    <h3>Поверителност</h3>
+                    <p>Процедурата е напълно поверителна. Споделената информация не може да се използва в съд.</p>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=800&q=80" alt="Контрол" class="card-image">
+                    <h3>Контрол</h3>
+                    <p>Вие сами решавате условията на споразумението, а не съдът. Споразумението се изпълнява доброволно и бързо.</p>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80" alt="Ефективност" class="card-image">
+                    <h3>Ефективност</h3>
+                    <p>Над 70% от медиациите завършват успешно със споразумение, което устройва и двете страни.</p>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1516534775068-ba3e7458af70?w=800&q=80" alt="Запазване на отношенията" class="card-image">
+                    <h3>Запазване на отношенията</h3>
+                    <p>Медиацията помага да се запазят добрите отношения, особено важно при семейни и търговски спорове.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="section">
+            <div class="section-header">
+                <h2>Често задавани въпроси</h2>
+                <p class="subtitle">Отговори на най-важните въпроси за медиацията</p>
+            </div>
+            <div class="faq-accordion">
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <span>Какво е медиация?</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-content">
+                        <p>Медиацията е неформален, доброволен процес, при който обучен, безпристрастен медиатор подпомага страните в спор да постигнат взаимноприемливо решение. За разлика от съда, медиаторът не взема решения вместо страните, а улеснява комуникацията и им помага сами да намерят решение, което отговаря на техните нужди.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <span>Подходяща ли е медиацията за моя спор?</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-content">
+                        <p>Медиацията е подходяща за повечето граждански, търговски, семейни и трудови спорове. Особено ефективна е когато искате да запазите отношенията, търсите бързо решение, цените поверителността и искате контрол над крайното решение.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <span>Колко струва медиацията?</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-content">
+                        <p>Таксите са значително по-ниски от съдебния процес. Обикновено медиацията струва между 50 и 150 лева на час, разделена между страните. Повечето медиации се разрешават за 3-4 часа. При постигнато споразумение се връщат 75% от държавната такса.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <span>Колко време отнема медиацията?</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-content">
+                        <p>Повечето медиации се завършват за 2-3 срещи в рамките на 1-2 месеца. Една сесия продължава 2-4 часа. За сравнение, съдебен процес може да отнеме от 1 до 3 години или повече.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <span>Задължителна ли е медиацията?</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-content">
+                        <p>Медиацията е доброволен процес. Според промените в ГПК от 2025 г., за определени дела съдът задължава страните да участват в информационна среща, но решават сами дали да продължат с медиация. Неявяването без основателна причина може да доведе до глоба от 50 до 300 лева.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <span>Поверителна ли е медиацията?</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-content">
+                        <p>Да, медиацията е напълно поверителен процес. Всичко казано не може да се използва в съд. Медиаторът не може да свидетелства за станалото в медиацията. Изключения съществуват само при заплаха за детското благополучие или човешкия живот.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <span>Нужен ли ми е адвокат?</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-content">
+                        <p>Не е задължително, но имате право да присъства адвокат. Много хора успешно медиират без адвокат. Можете да поискате правен съвет преди или след срещите, или да помолите адвокат да прегледа споразумението.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <span>Задължително ли е споразумението?</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-content">
+                        <p>Споразумението става задължително, когато е одобрено от районния съд. След одобрение то има силата на съдебна спогодба и може да се изпълнява принудително. Никой не може да ви принуди да подпишете споразумение, с което не сте съгласни.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="legislation" class="section">
+            <div class="section-header">
+                <span class="updated-badge">АКТУАЛИЗИРАНО 2025</span>
+                <h2>Законодателство и правна рамка</h2>
+                <p class="subtitle">Цялата нормативна уредба на медиацията в България</p>
+            </div>
+            <div class="law-accordion">
+                <div class="law-item">
+                    <div class="law-header" onclick="toggleLaw(this)">
+                        <span>Закон за медиацията</span>
+                        <span class="law-icon">▼</span>
+                    </div>
+                    <div class="law-content">
+                        <p><strong>Основен закон:</strong> ДВ бр. 110 от 17.12.2004 г., последна редакция: ДВ бр. 55 от 08.07.2025 г.</p>
+                        <p><strong>Ключови разпоредби:</strong></p>
+                        <ul>
+                            <li><strong>Чл. 1:</strong> Урежда медиацията като алтернативен способ</li>
+                            <li><strong>Чл. 2:</strong> Медиацията е доброволна и поверителна</li>
+                            <li><strong>Чл. 18:</strong> Споразумението има силата на съдебна спогодба</li>
+                        </ul>
+                        <a href="https://www.justice.government.bg" target="_blank" class="law-link">→ Прочетете пълния текст</a>
+                    </div>
+                </div>
+
+                <div class="law-item">
+                    <div class="law-header" onclick="toggleLaw(this)">
+                        <span>Гражданскопроцесуален кодекс</span>
+                        <span class="law-icon">▼</span>
+                    </div>
+                    <div class="law-content">
+                        <p><strong>Промени 2025:</strong> Задължителна информационна среща за развод, делба, трудови и търговски спорове до 25,000 лв. При споразумение се връщат 75% от таксата.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-content">
+            <h2>Готови ли сте да разрешите вашия спор?</h2>
+            <p>Свържете се с нас за безплатна консултация</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📧</span>
+                    <a href="mailto:info@mymediator.com" style="color: white;">info@mymediator.com</a>
+                </div>
+                <div class="contact-item">
+                    <span>📱</span>
+                    <span>+359 XXX XXX XXX</span>
+                </div>
+                <div class="contact-item">
+                    <span>📍</span>
+                    <span>София, България</span>
+                </div>
+            </div>
+            <a href="mailto:info@mymediator.com" class="cta-button" style="margin-top: 2rem;">Заявете консултация</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 MyMediator.com - Професионална медиация в България</p>
+        <p>Вписан медиатор в Единния регистър на Министерството на правосъдието</p>
+        <div class="footer-links">
+            <a href="#about">За нас</a>
+            <a href="#services">Услуги</a>
+            <a href="#faq">Въпроси</a>
+            <a href="https://www.justice.government.bg/" target="_blank">МП</a>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        function closeMenu() {
+            document.getElementById('navLinks').classList.remove('active');
+        }
+
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            const wasActive = item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+            if (!wasActive) item.classList.add('active');
+        }
+
+        function toggleLaw(element) {
+            const item = element.parentElement;
+            const wasActive = item.classList.contains('active');
+            document.querySelectorAll('.law-item').forEach(i => i.classList.remove('active'));
+            if (!wasActive) item.classList.add('active');
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({behavior: 'smooth', block: 'start'});
+                }
+            });
+        });
+    </script>
+</body>
+</html>
